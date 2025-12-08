@@ -12,7 +12,7 @@ export default function Hero() {
       <div className="absolute -top-20 -right-20 w-[600px] h-[600px] bg-accent/30 rounded-full blur-3xl opacity-50 pointer-events-none" />
 
       <div className="container mx-auto px-4 md:px-6 relative z-10">
-        <div className="grid lg:grid-cols-2 gap-12 lg:gap-20 items-center">
+        <div className="grid lg:grid-cols-2 gap-20 items-center">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
@@ -42,9 +42,11 @@ export default function Hero() {
                   <ArrowRight className="ml-2 w-5 h-5" />
                 </Button>
               </Link>
-              <Button variant="outline" size="xl" className="rounded-full px-8 text-lg h-14 border-primary/20 hover:bg-secondary/50">
-                View Case Studies
-              </Button>
+              <a href="#case-study">
+                <Button variant="outline" size="xl" className="rounded-full px-8 text-lg h-14 border-primary/20 hover:bg-secondary/50">
+                  View Case Studies
+                </Button>
+              </a>
             </div>
 
             <div className="space-y-3">
