@@ -1,3 +1,4 @@
+import { Link } from "wouter";
 import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { ArrowRight, CheckCircle2 } from "lucide-react";
@@ -35,10 +36,12 @@ export default function Hero() {
             </p>
 
             <div className="flex flex-col sm:flex-row gap-4 mb-10">
-              <Button size="xl" className="rounded-full px-8 text-lg h-14 shadow-xl shadow-primary/20 hover:shadow-primary/30 hover:-translate-y-0.5 transition-all duration-300">
-                Book Your Strategy Call
-                <ArrowRight className="ml-2 w-5 h-5" />
-              </Button>
+              <Link href="/booking">
+                <Button size="xl" className="rounded-full px-8 text-lg h-14 shadow-xl shadow-primary/20 hover:shadow-primary/30 hover:-translate-y-0.5 transition-all duration-300">
+                  Book Your Strategy Call
+                  <ArrowRight className="ml-2 w-5 h-5" />
+                </Button>
+              </Link>
               <Button variant="outline" size="xl" className="rounded-full px-8 text-lg h-14 border-primary/20 hover:bg-secondary/50">
                 View Case Studies
               </Button>

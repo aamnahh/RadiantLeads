@@ -40,9 +40,11 @@ export default function Navbar() {
           </a>
         </div>
 
-        <Button size="lg" className="hidden md:inline-flex rounded-full px-8 shadow-lg shadow-primary/20 hover:shadow-primary/30 transition-all">
-          Book Strategy Call
-        </Button>
+        <Link href="/booking">
+          <Button size="lg" className="hidden md:inline-flex rounded-full px-8 shadow-lg shadow-primary/20 hover:shadow-primary/30 transition-all">
+            Book Strategy Call
+          </Button>
+        </Link>
         
         {/* Mobile Menu Button Placeholder */}
         <button className="md:hidden p-2 text-foreground">
