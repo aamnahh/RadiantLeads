@@ -24,8 +24,10 @@ export default function Navbar() {
       )}
     >
       <div className="container mx-auto px-4 md:px-6 flex items-center justify-between">
-        <Link href="/" className="font-serif text-2xl font-semibold tracking-tight flex items-center gap-2 text-foreground hover:opacity-80 transition-opacity">
-          <span className="text-primary">✦</span> RadiantLeads AI
+        <Link href="/">
+          <span className="font-serif text-2xl font-semibold tracking-tight flex items-center gap-2 text-foreground hover:opacity-80 transition-opacity cursor-pointer">
+            <span className="text-primary">✦</span> RadiantLeads AI
+          </span>
         </Link>
 
         <div className="hidden md:flex items-center gap-8 text-sm font-medium text-muted-foreground">
@@ -41,9 +43,9 @@ export default function Navbar() {
         </div>
 
         <Link href="/booking">
-          <Button size="lg" className="hidden md:inline-flex rounded-full px-8 shadow-lg shadow-primary/20 hover:shadow-primary/30 transition-all">
+          <div className="hidden md:inline-flex h-10 items-center justify-center rounded-full bg-primary px-8 text-sm font-medium text-primary-foreground shadow-lg shadow-primary/20 transition-all hover:bg-primary/90 hover:shadow-primary/30 cursor-pointer">
             Book Strategy Call
-          </Button>
+          </div>
         </Link>
         
         {/* Mobile Menu Button Placeholder */}

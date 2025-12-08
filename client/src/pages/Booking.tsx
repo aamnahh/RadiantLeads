@@ -3,6 +3,8 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import * as z from "zod";
 import { Link, useLocation } from "wouter";
 import { Button } from "@/components/ui/button";
+import { Label } from "@/components/ui/label";
+import { Input } from "@/components/ui/input";
 import {
   Form,
   FormControl,
@@ -11,7 +13,6 @@ import {
   FormLabel,
   FormMessage,
 } from "@/components/ui/form";
-import { Input } from "@/components/ui/input";
 import {
   Select,
   SelectContent,
@@ -69,10 +70,10 @@ export default function Booking() {
       
       <div className="container mx-auto px-4 pt-32 pb-20">
         <Link href="/">
-          <a className="inline-flex items-center text-sm text-muted-foreground hover:text-primary mb-8 transition-colors">
+          <span className="inline-flex items-center text-sm text-muted-foreground hover:text-primary mb-8 transition-colors cursor-pointer">
             <ArrowLeft className="w-4 h-4 mr-2" />
             Back to Home
-          </a>
+          </span>
         </Link>
 
         <div className="grid lg:grid-cols-3 gap-10">
@@ -206,19 +207,19 @@ export default function Booking() {
                                   <FormControl>
                                     <RadioGroupItem value="card" className="peer sr-only" />
                                   </FormControl>
-                                  <FormLabel className="flex flex-col items-center justify-between rounded-md border-2 border-muted bg-popover p-4 hover:bg-accent hover:text-accent-foreground peer-data-[state=checked]:border-primary [&:has([data-state=checked])]:border-primary cursor-pointer transition-all">
+                                  <Label className="flex flex-col items-center justify-between rounded-md border-2 border-muted bg-popover p-4 hover:bg-accent hover:text-accent-foreground peer-data-[state=checked]:border-primary [&:has([data-state=checked])]:border-primary cursor-pointer transition-all">
                                     <CreditCard className="mb-3 h-6 w-6" />
                                     Credit Card
-                                  </FormLabel>
+                                  </Label>
                                 </FormItem>
                                 <FormItem>
                                   <FormControl>
                                     <RadioGroupItem value="paypal" className="peer sr-only" />
                                   </FormControl>
-                                  <FormLabel className="flex flex-col items-center justify-between rounded-md border-2 border-muted bg-popover p-4 hover:bg-accent hover:text-accent-foreground peer-data-[state=checked]:border-primary [&:has([data-state=checked])]:border-primary cursor-pointer transition-all">
+                                  <Label className="flex flex-col items-center justify-between rounded-md border-2 border-muted bg-popover p-4 hover:bg-accent hover:text-accent-foreground peer-data-[state=checked]:border-primary [&:has([data-state=checked])]:border-primary cursor-pointer transition-all">
                                     <svg className="mb-3 h-6 w-6" viewBox="0 0 24 24" fill="currentColor"><path d="M7.076 21.337l.756-4.728h-2.115a3.953 3.953 0 0 1-3.954-3.954c0-2.181 1.773-3.954 3.954-3.954h2.115l.756-4.728h-2.115a8.682 8.682 0 0 1-8.682-8.682C-2.209 1.48.271 0 3.292 0h12.183c2.42 0 4.418 1.933 4.418 4.352 0 1.905-1.233 3.524-2.923 4.116l1.206 1.482c.42.516.275 1.284-.306 1.623l-3.328 1.942a1.053 1.053 0 0 1-1.408-.344l-1.353-2.227c-.208-.342-.146-.788.146-1.064l2.126-2.003c.524-.494.174-1.377-.545-1.377H5.716a3.953 3.953 0 0 0-3.954 3.954c0 2.181 1.773 3.954 3.954 3.954h2.115l-.755 4.728zM14.482 6.643a2.632 2.632 0 0 1-2.632 2.632h-4.385l.42-2.632h3.965a2.632 2.632 0 0 1 2.632-2.632z"/></svg>
                                     PayPal
-                                  </FormLabel>
+                                  </Label>
                                 </FormItem>
                               </RadioGroup>
                             </FormControl>
