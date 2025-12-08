@@ -5,6 +5,10 @@ import { Link, useLocation } from "wouter";
 import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
 import { Input } from "@/components/ui/input";
+import { useMutation } from "@tanstack/react-query";
+import { createBooking } from "@/lib/api";
+import { insertBookingSchema } from "@shared/schema";
+import { useState } from "react";
 import {
   Form,
   FormControl,
@@ -27,20 +31,12 @@ import { useToast } from "@/hooks/use-toast";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/sections/Footer";
 
-const formSchema = z.object({
-  name: z.string().min(2, "Name must be at least 2 characters"),
-  email: z.string().email("Invalid email address"),
-  phone: z.string().min(10, "Please enter a valid phone number"),
-  clinicName: z.string().min(2, "Clinic name is required"),
-  treatmentFocus: z.string().min(1, "Please select a primary treatment focus"),
-  paymentMethod: z.enum(["card", "paypal"], {
-    required_error: "Please select a payment method",
-  }),
-});
+const formSchema = insertBookingSchema;
 
 export default function Booking() {
   const [, setLocation] = useLocation();
   const { toast } = useToast();
+  const [isSubmitting, setIsSubmitting] = useState(false);
 
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
@@ -54,14 +50,28 @@ export default function Booking() {
     },
   });
 
+  const bookingMutation = useMutation({
+    mutationFn: createBooking,
+    onSuccess: () => {
+      toast({
+        title: "Strategy Call Booked!",
+        description: "We've sent a confirmation email with the Zoom link.",
+      });
+      setTimeout(() => setLocation("/"), 2000);
+    },
+    onError: (error: Error) => {
+      toast({
+        title: "Booking Failed",
+        description: error.message || "Something went wrong. Please try again.",
+        variant: "destructive",
+      });
+      setIsSubmitting(false);
+    },
+  });
+
   function onSubmit(values: z.infer<typeof formSchema>) {
-    console.log(values);
-    toast({
-      title: "Strategy Call Booked!",
-      description: "We've sent a confirmation email with the Zoom link.",
-    });
-    // In a real app, this would submit to backend
-    setTimeout(() => setLocation("/"), 2000);
+    setIsSubmitting(true);
+    bookingMutation.mutate(values);
   }
 
   return (
@@ -248,8 +258,13 @@ export default function Booking() {
                       )}
                     </div>
 
-                    <Button type="submit" size="xl" className="w-full text-lg h-14 rounded-full shadow-lg shadow-primary/20 hover:shadow-primary/30">
-                      Complete Booking - $500 Deposit
+                    <Button 
+                      type="submit" 
+                      size="xl" 
+                      className="w-full text-lg h-14 rounded-full shadow-lg shadow-primary/20 hover:shadow-primary/30"
+                      disabled={isSubmitting}
+                    >
+                      {isSubmitting ? "Processing..." : "Complete Booking - $500 Deposit"}
                     </Button>
                     
                     <p className="text-center text-xs text-muted-foreground flex items-center justify-center gap-1">
